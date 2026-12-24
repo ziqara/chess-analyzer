@@ -18,6 +18,7 @@ export interface Game {
   white: Player;
   black: Player;
   eco?: string;
+  url?: string;
 }
 
 function getColor(game: Game, nick: string): "white" | "black" {
