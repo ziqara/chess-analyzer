@@ -20,11 +20,6 @@ export interface Game {
   eco?: string;
 }
 
-const game: Game = {
-  white: { username: "erik", result: "win" },
-  black: { username: "Bartek", result: "timeout" },
-};
-
 function getColor(game: Game, nick: string): "white" | "black" {
   if (nick.toLowerCase() === game.black.username.toLowerCase()) {
     return "black";
@@ -32,7 +27,7 @@ function getColor(game: Game, nick: string): "white" | "black" {
   return "white";
 }
 
-function getResult(game: Game, nick: string): GameResult {
+export function getResult(game: Game, nick: string): GameResult {
   const color = getColor(game, nick);
   const result = game[color].result;
   if (result === "win") {
