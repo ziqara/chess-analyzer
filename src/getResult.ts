@@ -14,9 +14,10 @@ type Player = {
   result: string;
 };
 
-interface Game {
+export interface Game {
   white: Player;
   black: Player;
+  eco?: string;
 }
 
 const game: Game = {
