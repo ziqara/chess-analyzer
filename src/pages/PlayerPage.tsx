@@ -1,7 +1,40 @@
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { getLastMonthGames } from "../api/chessCom";
-getLastMonthGames("ziqara").then((games) => console.log(games));
+import { useQuery } from "@tanstack/react-query";
+import { getOpeningName } from "../utils/getOpeningName";
+import axios from "axios";
+
 export function PlayerPage() {
-  const { nick } = useParams();
-  return <h1>{nick}</h1>;
+  const { nick = "" } = useParams();
+  const { data, isPending, isError, error } = useQuery({
+    queryKey: ["games", nick],
+    queryFn: () => getLastMonthGames(nick),
+  });
+  if (isPending) return <p>Loading...</p>;
+  if (axios.isAxiosError(error) && error.response?.status === 404) {
+    return (
+      <>
+        <p>Unknown player</p>
+        <Link to="/">Back</Link>
+      </>
+    );
+  }
+  if (isError)
+    return (
+      <>
+        <p>Error</p>
+        <Link to="/">Back</Link>
+      </>
+    );
+  return (
+    <>
+      <h1>{nick}</h1>
+      <p>Games last month: {data.length}</p>
+      <ul>
+        {data.map((game) => (
+          <li key={game.url}>{getOpeningName(game.eco)}</li>
+        ))}
+      </ul>
+    </>
+  );
 }
