@@ -1,8 +1,9 @@
 import { Link, useParams } from "react-router";
 import { getLastMonthGames } from "../api/chessCom";
 import { useQuery } from "@tanstack/react-query";
-import { getOpeningName } from "../utils/getOpeningName";
 import axios from "axios";
+import { getOpeningStats } from "../utils/getOpeningStats";
+import { OpeningsTable } from "../components/OpeningsTable";
 
 export function PlayerPage() {
   const { nick = "" } = useParams();
@@ -26,15 +27,13 @@ export function PlayerPage() {
         <Link to="/">Back</Link>
       </>
     );
+
+  const opennings = getOpeningStats(data, nick);
   return (
     <>
       <h1>{nick}</h1>
       <p>Games last month: {data.length}</p>
-      <ul>
-        {data.map((game) => (
-          <li key={game.url}>{getOpeningName(game.eco)}</li>
-        ))}
-      </ul>
+      <OpeningsTable openings={opennings} />
     </>
   );
 }
