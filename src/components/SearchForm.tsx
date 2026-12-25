@@ -1,0 +1,28 @@
+import { useRef, useState } from "react";
+import { useNavigate } from "react-router";
+
+export function SearchForm() {
+  const [nick, setNick] = useState<string>("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
+  const nickName = nick.trim();
+  function handleSearch(e: React.SubmitEvent) {
+    e.preventDefault();
+    if (nickName === "") return;
+    navigate(`/player/${nickName}`);
+    setNick("");
+    inputRef.current?.blur();
+  }
+  return (
+    <form onSubmit={handleSearch}>
+      <input
+        ref={inputRef}
+        id="searchPlayer"
+        placeholder="search..."
+        value={nick}
+        onChange={(e) => setNick(e.target.value)}
+      />
+      <button>search</button>
+    </form>
+  );
+}
