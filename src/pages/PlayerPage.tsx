@@ -1,17 +1,26 @@
 import { Link, useParams } from "react-router";
-import { getLastMonthGames } from "../api/chessCom";
+import { getLastMonthGames, getPlayerStats } from "../api/chessCom";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { getOpeningStats } from "../utils/getOpeningStats";
 import { OpeningsTable } from "../components/OpeningsTable";
+import { PlayerHeader } from "../components/PlayerHeader";
 
 export function PlayerPage() {
   const { nick = "" } = useParams();
+
   const { data, isPending, isError, error } = useQuery({
     queryKey: ["games", nick],
     queryFn: () => getLastMonthGames(nick),
   });
+
+  const { data: stats } = useQuery({
+    queryKey: ["stats", nick],
+    queryFn: () => getPlayerStats(nick),
+  });
+
   if (isPending) return <p>Loading...</p>;
+
   if (axios.isAxiosError(error) && error.response?.status === 404) {
     return (
       <>
@@ -20,6 +29,7 @@ export function PlayerPage() {
       </>
     );
   }
+
   if (isError)
     return (
       <>
@@ -28,17 +38,12 @@ export function PlayerPage() {
       </>
     );
 
-  const playerUrl = `https://www.chess.com/member/${nick}`;
   const openings = getOpeningStats(data, nick);
   return (
-    <>
-      <h1>
-        <a href={playerUrl} target="_blank">
-          {nick}
-        </a>
-      </h1>
+    <div>
+      <PlayerHeader nick={nick} stats={stats} />
       <p>Games last month: {data.length}</p>
       <OpeningsTable openings={openings} />
-    </>
+    </div>
   );
 }
