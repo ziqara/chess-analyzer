@@ -28,12 +28,17 @@ export function PlayerPage() {
       </>
     );
 
-  const opennings = getOpeningStats(data, nick);
+  const playerUrl = `https://www.chess.com/member/${nick}`;
+  const openings = getOpeningStats(data, nick);
   return (
     <>
-      <h1>{nick}</h1>
+      <h1>
+        <a href={playerUrl} target="_blank">
+          {nick}
+        </a>
+      </h1>
       <p>Games last month: {data.length}</p>
-      <OpeningsTable openings={opennings} />
+      <OpeningsTable openings={openings} />
     </>
   );
 }

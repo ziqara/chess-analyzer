@@ -1,10 +1,10 @@
 import type { OpeningStats } from "../utils/getOpeningStats";
 
-interface OpenningTableProps {
+interface OpeningsTableProps {
   openings: OpeningStats[];
 }
 
-export function OpeningsTable({ openings }: OpenningTableProps) {
+export function OpeningsTable({ openings }: OpeningsTableProps) {
   return (
     <table>
       <thead>
