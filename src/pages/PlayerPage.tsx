@@ -28,12 +28,12 @@ export function PlayerPage() {
       </>
     );
 
-  const opennings = getOpeningStats(data, nick);
+  const openings = getOpeningStats(data, nick);
   return (
     <>
       <h1>{nick}</h1>
       <p>Games last month: {data.length}</p>
-      <OpeningsTable openings={opennings} />
+      <OpeningsTable openings={openings} />
     </>
   );
 }
