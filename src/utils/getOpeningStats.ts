@@ -8,6 +8,11 @@ interface OpeningCounts {
   losses: number;
 }
 
+export interface OpeningStats extends OpeningCounts {
+  name: string;
+  winrate: number;
+}
+
 export function getOpeningStats(games: Game[], nick: string) {
   const cache = new Map<string, OpeningCounts>();
   for (const item of games) {
@@ -33,7 +38,7 @@ export function getOpeningStats(games: Game[], nick: string) {
     }
   }
 
-  const stats = [];
+  const stats: OpeningStats[] = [];
   for (const [name, obj] of cache) {
     stats.push({
       name: name,
