@@ -8,6 +8,7 @@ import { usePlayerGames } from "../hooks/usePlayerGames";
 import { useState } from "react";
 import { getColor } from "../utils/getResult";
 import { ColorButtons, type ColorFilter } from "../components/ColorButtons";
+import { OpeningHighlights } from "../components/OpeningHighlights";
 
 export function PlayerPage() {
   const { nick = "" } = useParams();
@@ -44,6 +45,7 @@ export function PlayerPage() {
     <div>
       <PlayerHeader nick={nick} stats={stats} />
       <p>Last games: {games.length}</p>
+      <OpeningHighlights openings={openings} />
       <ColorButtons onChange={setColorFilter} />
       {colorFilter !== "all" && (
         <p>
