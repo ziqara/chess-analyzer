@@ -21,7 +21,7 @@ export interface Game {
   url?: string;
 }
 
-function getColor(game: Game, nick: string): "white" | "black" {
+export function getColor(game: Game, nick: string): "white" | "black" {
   if (nick.toLowerCase() === game.black.username.toLowerCase()) {
     return "black";
   }
