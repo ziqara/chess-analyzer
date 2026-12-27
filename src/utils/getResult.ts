@@ -19,6 +19,7 @@ export interface Game {
   black: Player;
   eco?: string;
   url?: string;
+  time_class: string;
 }
 
 export function getColor(game: Game, nick: string): "white" | "black" {

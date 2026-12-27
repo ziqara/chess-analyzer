@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import axios from "axios";
 import { getOpeningStats } from "../utils/getOpeningStats";
 import { OpeningsTable } from "../components/OpeningsTable";
@@ -9,9 +9,14 @@ import { useState } from "react";
 import { getColor } from "../utils/getResult";
 import { ColorButtons, type ColorFilter } from "../components/ColorButtons";
 import { OpeningHighlights } from "../components/OpeningHighlights";
+import { TimeButtons } from "../components/TimeButtons";
 
 export function PlayerPage() {
   const { nick = "" } = useParams();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const time = searchParams.get("time") ?? "all";
 
   const [colorFilter, setColorFilter] = useState<ColorFilter>("all");
 
@@ -35,24 +40,35 @@ export function PlayerPage() {
     );
   }
 
-  const visibleGames = games.filter(
-    (game) => colorFilter === "all" || getColor(game, nick) === colorFilter,
-  );
+  const visibleGames = games.filter((game) => {
+    const colorMatches =
+      colorFilter === "all" || getColor(game, nick) === colorFilter;
+
+    const timeMatches = time === "all" || game.time_class === time;
+
+    return colorMatches && timeMatches;
+  });
 
   const openings = getOpeningStats(visibleGames, nick);
 
   return (
     <div>
       <PlayerHeader nick={nick} stats={stats} />
-      <p>Last games: {games.length}</p>
+      <p>
+        Shown: {visibleGames.length} of {games.length}
+      </p>
       <OpeningHighlights openings={openings} />
       <ColorButtons onChange={setColorFilter} />
-      {colorFilter !== "all" && (
-        <p>
-          For {colorFilter}: {visibleGames.length}
-        </p>
+      <TimeButtons
+        onChange={(value) =>
+          setSearchParams(value === "all" ? {} : { time: value })
+        }
+      />
+      {visibleGames.length === 0 ? (
+        <p>No games for these filters</p>
+      ) : (
+        <OpeningsTable openings={openings} />
       )}
-      <OpeningsTable openings={openings} />
     </div>
   );
 }
