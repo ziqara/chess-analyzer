@@ -43,7 +43,7 @@ export function PlayerPage() {
   return (
     <div>
       <PlayerHeader nick={nick} stats={stats} />
-      <p>Games last month: {games.length}</p>
+      <p>Last games: {games.length}</p>
       <ColorButtons onChange={setColorFilter} />
       {colorFilter !== "all" && (
         <p>
