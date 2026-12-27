@@ -7,8 +7,7 @@ import { usePlayerStats } from "../hooks/usePlayerStats";
 import { usePlayerGames } from "../hooks/usePlayerGames";
 import { useState } from "react";
 import { getColor } from "../utils/getResult";
-
-type ColorFilter = "all" | "black" | "white";
+import { ColorButtons, type ColorFilter } from "../components/ColorButtons";
 
 export function PlayerPage() {
   const { nick = "" } = useParams();
@@ -38,14 +37,14 @@ export function PlayerPage() {
   const visibleGames = games.filter(
     (game) => colorFilter === "all" || getColor(game, nick) === colorFilter,
   );
+
   const openings = getOpeningStats(visibleGames, nick);
+
   return (
     <div>
       <PlayerHeader nick={nick} stats={stats} />
       <p>Games last month: {games.length}</p>
-      <button onClick={() => setColorFilter("all")}>All</button>
-      <button onClick={() => setColorFilter("black")}>Black</button>
-      <button onClick={() => setColorFilter("white")}>White</button>
+      <ColorButtons onChange={setColorFilter} />
       {colorFilter !== "all" && (
         <p>
           For {colorFilter}: {visibleGames.length}
