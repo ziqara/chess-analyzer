@@ -1,14 +1,15 @@
-import { NavLink, Routes, Route } from "react-router";
+import { NavLink, Routes, Route, useLocation } from "react-router";
 import { HomePage } from "./pages/HomePage";
 import { PlayerPage } from "./pages/PlayerPage";
 import { SearchForm } from "./components/SearchForm";
 
 function App() {
+  const { pathname } = useLocation();
   return (
     <div>
-      <nav>
+      <nav className="navBar">
         <NavLink to="/">Home</NavLink>
-        <SearchForm />
+        {pathname !== "/" && <SearchForm />}
       </nav>
       <Routes>
         <Route path="/" element={<HomePage />}></Route>
