@@ -4,9 +4,11 @@ interface OpeningHighlightsProps {
   openings: OpeningStats[];
 }
 
+const MIN_GAMES = 10;
+
 export function OpeningHighlights({ openings }: OpeningHighlightsProps) {
   const bestOpenings = openings
-    .filter((opening) => opening.games >= 5)
+    .filter((opening) => opening.games >= MIN_GAMES)
     .sort((a, b) => b.winrate - a.winrate);
   if (bestOpenings.length < 2) return null;
 
