@@ -17,10 +17,9 @@ export function PlayerPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const time = searchParams.get("time") ?? "all";
+  const openingSearch = searchParams.get("q") ?? "";
 
   const [colorFilter, setColorFilter] = useState<ColorFilter>("all");
-
-  const [openingSearch, setOpeningSearch] = useState<string>("");
 
   const { data: games, isPending, isError, error } = usePlayerGames(nick);
   const { data: stats } = usePlayerStats(nick);
@@ -40,6 +39,16 @@ export function PlayerPage() {
         <Link to="/">Back</Link>
       </>
     );
+  }
+
+  function changeParam(name: string, value: string) {
+    const next = new URLSearchParams(searchParams); // копия текущих параметров
+    if (value === "") {
+      next.delete(name);
+    } else {
+      next.set(name, value);
+    }
+    setSearchParams(next, { replace: true });
   }
 
   const visibleGames = games.filter((game) => {
@@ -66,14 +75,12 @@ export function PlayerPage() {
       <OpeningHighlights openings={openings} />
       <ColorButtons onChange={setColorFilter} />
       <TimeButtons
-        onChange={(value) =>
-          setSearchParams(value === "all" ? {} : { time: value })
-        }
+        onChange={(value) => changeParam("time", value === "all" ? "" : value)}
       />
       <input
         placeholder="opening..."
         value={openingSearch}
-        onChange={(e) => setOpeningSearch(e.target.value)}
+        onChange={(e) => changeParam("q", e.target.value)}
       />
       {visibleOpenings.length === 0 ? (
         <p>No games for these filters</p>
