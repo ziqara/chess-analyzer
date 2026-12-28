@@ -20,6 +20,8 @@ export function PlayerPage() {
 
   const [colorFilter, setColorFilter] = useState<ColorFilter>("all");
 
+  const [openingSearch, setOpeningSearch] = useState<string>("");
+
   const { data: games, isPending, isError, error } = usePlayerGames(nick);
   const { data: stats } = usePlayerStats(nick);
 
@@ -51,6 +53,10 @@ export function PlayerPage() {
 
   const openings = getOpeningStats(visibleGames, nick);
 
+  const visibleOpenings = openings.filter((opening) =>
+    opening.name.toLowerCase().includes(openingSearch.toLowerCase()),
+  );
+
   return (
     <div>
       <PlayerHeader nick={nick} stats={stats} />
@@ -64,10 +70,15 @@ export function PlayerPage() {
           setSearchParams(value === "all" ? {} : { time: value })
         }
       />
-      {visibleGames.length === 0 ? (
+      <input
+        placeholder="opening..."
+        value={openingSearch}
+        onChange={(e) => setOpeningSearch(e.target.value)}
+      />
+      {visibleOpenings.length === 0 ? (
         <p>No games for these filters</p>
       ) : (
-        <OpeningsTable openings={openings} />
+        <OpeningsTable openings={visibleOpenings} />
       )}
     </div>
   );
