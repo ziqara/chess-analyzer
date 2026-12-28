@@ -85,7 +85,7 @@ export function PlayerPage() {
       {visibleOpenings.length === 0 ? (
         <p>No games for these filters</p>
       ) : (
-        <OpeningsTable openings={visibleOpenings} />
+        <OpeningsTable openings={visibleOpenings} nick={nick} />
       )}
     </div>
   );
