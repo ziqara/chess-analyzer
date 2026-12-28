@@ -21,14 +21,19 @@ export function OpeningPage() {
       <p>{`${nick} · ${openingGames.length} games · ${getWinrate(games, nick)}% wins`}</p>
       <Link to={`/player/${nick}`}>Back</Link>
       <ul>
-        {openingGames.map((game) => (
-          <li key={game.url}>
-            {getColor(game, nick)} {getResult(game, nick)}{" "}
-            <a href={game.url} target="_blank" rel="noreferrer">
-              open game
-            </a>
-          </li>
-        ))}
+        {openingGames
+          .map((game) => (
+            <li key={game.url}>
+              <p>
+                {new Date(game.end_time * 1000).toLocaleDateString()}{" "}
+                {getColor(game, nick)} {getResult(game, nick)}{" "}
+                <a href={game.url} target="_blank" rel="noreferrer">
+                  open game
+                </a>
+              </p>
+            </li>
+          ))
+          .toReversed()}
       </ul>
     </div>
   );
