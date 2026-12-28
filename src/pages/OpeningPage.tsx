@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router";
 import { usePlayerGames } from "../hooks/usePlayerGames";
 import { getOpeningName } from "../utils/getOpeningName";
+import { getColor, getResult } from "../utils/getResult";
 
 export function OpeningPage() {
   const { nick = "", opening = "" } = useParams();
@@ -16,10 +17,18 @@ export function OpeningPage() {
   return (
     <div>
       <h1>{opening}</h1>
-      <p>
-        {nick} {openingGames.length}
-      </p>
+      <p>{`${nick} · ${openingGames.length} games`}</p>
       <Link to={`/player/${nick}`}>Back</Link>
+      <ul>
+        {openingGames.map((game) => (
+          <li key={game.url}>
+            {getColor(game, nick)} {getResult(game, nick)}{" "}
+            <a href={game.url} target="_blank" rel="noreferrer">
+              open game
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
