@@ -5,9 +5,8 @@ import { OpeningsTable } from "../components/OpeningsTable";
 import { PlayerHeader } from "../components/PlayerHeader";
 import { usePlayerStats } from "../hooks/usePlayerStats";
 import { usePlayerGames } from "../hooks/usePlayerGames";
-import { useState } from "react";
 import { getColor } from "../utils/getResult";
-import { ColorButtons, type ColorFilter } from "../components/ColorButtons";
+import { ColorButtons } from "../components/ColorButtons";
 import { OpeningHighlights } from "../components/OpeningHighlights";
 import { TimeButtons } from "../components/TimeButtons";
 
@@ -19,7 +18,7 @@ export function PlayerPage() {
   const time = searchParams.get("time") ?? "all";
   const openingSearch = searchParams.get("q") ?? "";
 
-  const [colorFilter, setColorFilter] = useState<ColorFilter>("all");
+  const color = searchParams.get("color") ?? "all";
 
   const { data: games, isPending, isError, error } = usePlayerGames(nick);
   const { data: stats } = usePlayerStats(nick);
@@ -52,11 +51,8 @@ export function PlayerPage() {
   }
 
   const visibleGames = games.filter((game) => {
-    const colorMatches =
-      colorFilter === "all" || getColor(game, nick) === colorFilter;
-
+    const colorMatches = color === "all" || getColor(game, nick) === color;
     const timeMatches = time === "all" || game.time_class === time;
-
     return colorMatches && timeMatches;
   });
 
@@ -73,7 +69,9 @@ export function PlayerPage() {
         Shown: {visibleGames.length} of {games.length}
       </p>
       <OpeningHighlights openings={openings} />
-      <ColorButtons onChange={setColorFilter} />
+      <ColorButtons
+        onChange={(value) => changeParam("color", value === "all" ? "" : value)}
+      />
       <TimeButtons
         onChange={(value) => changeParam("time", value === "all" ? "" : value)}
       />
