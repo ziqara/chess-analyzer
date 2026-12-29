@@ -1,3 +1,4 @@
+import { Button, TextInput } from "@mantine/core";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -15,7 +16,7 @@ export function SearchForm() {
   }
   return (
     <form onSubmit={handleSearch}>
-      <input
+      <TextInput
         ref={inputRef}
         type="search"
         autoComplete="off"
@@ -25,7 +26,7 @@ export function SearchForm() {
         value={nick}
         onChange={(e) => setNick(e.target.value)}
       />
-      <button>Search</button>
+      <Button type="submit">Search</Button>
     </form>
   );
 }
