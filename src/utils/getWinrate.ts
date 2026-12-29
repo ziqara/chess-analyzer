@@ -1,4 +1,5 @@
-import { getResult, type Game } from "./getResult";
+import type { Game } from "../types/game";
+import { getResult } from "./getResult";
 
 export function getWinrate(games: Game[], nick: string) {
   if (games.length === 0) return 0;

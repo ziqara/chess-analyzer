@@ -1,17 +1,7 @@
+import type { Game } from "../types/game";
+import type { OpeningCounts, OpeningStats } from "../types/opening";
 import { getOpeningName } from "./getOpeningName";
-import { getResult, type Game } from "./getResult";
-
-interface OpeningCounts {
-  games: number;
-  wins: number;
-  draws: number;
-  losses: number;
-}
-
-export interface OpeningStats extends OpeningCounts {
-  name: string;
-  winrate: number;
-}
+import { getResult } from "./getResult";
 
 export function getOpeningStats(games: Game[], nick: string) {
   const cache = new Map<string, OpeningCounts>();

@@ -1,4 +1,4 @@
-import type { PlayerStats } from "../api/chessCom";
+import type { PlayerStats } from "../types/player";
 
 interface PlayerHeaderProps {
   nick: string;
