@@ -1,10 +1,12 @@
+import { Link } from "react-router";
 import type { OpeningStats } from "../utils/getOpeningStats";
 
 interface OpeningsTableProps {
   openings: OpeningStats[];
+  nick: string;
 }
 
-export function OpeningsTable({ openings }: OpeningsTableProps) {
+export function OpeningsTable({ openings, nick }: OpeningsTableProps) {
   return (
     <table>
       <thead>
@@ -20,7 +22,13 @@ export function OpeningsTable({ openings }: OpeningsTableProps) {
       <tbody>
         {openings.map((opening) => (
           <tr key={opening.name}>
-            <td>{opening.name}</td>
+            <td>
+              <Link
+                to={`/player/${nick}/openings/${encodeURIComponent(opening.name)}`}
+              >
+                {opening.name}
+              </Link>
+            </td>
             <td>{opening.games}</td>
             <td>{opening.wins}</td>
             <td>{opening.draws}</td>
