@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import type { OpeningStats } from "../utils/getOpeningStats";
 
 interface OpeningsTableProps {
@@ -7,6 +7,8 @@ interface OpeningsTableProps {
 }
 
 export function OpeningsTable({ openings, nick }: OpeningsTableProps) {
+  const { search } = useLocation();
+
   return (
     <table>
       <thead>
@@ -25,6 +27,7 @@ export function OpeningsTable({ openings, nick }: OpeningsTableProps) {
             <td>
               <Link
                 to={`/player/${nick}/openings/${encodeURIComponent(opening.name)}`}
+                state={{ search: search }}
               >
                 {opening.name}
               </Link>
