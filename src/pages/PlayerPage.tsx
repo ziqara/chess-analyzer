@@ -70,9 +70,11 @@ export function PlayerPage() {
       </p>
       <OpeningHighlights openings={openings} />
       <ColorButtons
+        value={color}
         onChange={(value) => changeParam("color", value === "all" ? "" : value)}
       />
       <TimeButtons
+        value={time}
         onChange={(value) => changeParam("time", value === "all" ? "" : value)}
       />
       <label>
