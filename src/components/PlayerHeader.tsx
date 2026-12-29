@@ -15,13 +15,11 @@ export function PlayerHeader({ nick, stats }: PlayerHeaderProps) {
         </a>
       </h1>
 
-      <div className="playerEloStats">
-        <ul>
-          <li>Rapid {stats?.chess_rapid?.last.rating ?? "-"}</li>
-          <li>Bullet {stats?.chess_bullet?.last.rating ?? "-"}</li>
-          <li>Blitz {stats?.chess_blitz?.last.rating ?? "-"}</li>
-        </ul>
-      </div>
+      <ul className="playerEloStats">
+        <li>Rapid {stats?.chess_rapid?.last.rating ?? "-"}</li>
+        <li>Bullet {stats?.chess_bullet?.last.rating ?? "-"}</li>
+        <li>Blitz {stats?.chess_blitz?.last.rating ?? "-"}</li>
+      </ul>
     </header>
   );
 }

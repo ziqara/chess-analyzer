@@ -17,12 +17,15 @@ export function SearchForm() {
     <form onSubmit={handleSearch}>
       <input
         ref={inputRef}
-        id="searchPlayer"
-        placeholder="search..."
+        type="search"
+        autoComplete="off"
+        spellCheck={false}
+        aria-label="Chess.com username"
+        placeholder="Chess.com username"
         value={nick}
         onChange={(e) => setNick(e.target.value)}
       />
-      <button>search</button>
+      <button>Search</button>
     </form>
   );
 }
