@@ -9,7 +9,7 @@ import { getColor } from "../utils/getResult";
 import { ColorButtons } from "../components/ColorButtons";
 import { OpeningHighlights } from "../components/OpeningHighlights";
 import { TimeButtons } from "../components/TimeButtons";
-import { Input, TextInput } from "@mantine/core";
+import { Group, Input, TextInput } from "@mantine/core";
 
 export function PlayerPage() {
   const { nick = "" } = useParams();
@@ -66,18 +66,28 @@ export function PlayerPage() {
   return (
     <div>
       <PlayerHeader nick={nick} stats={stats} />
+
       <p>
         Shown: {visibleGames.length} of {games.length}
       </p>
+
       <OpeningHighlights openings={openings} />
-      <ColorButtons
-        value={color}
-        onChange={(value) => changeParam("color", value === "all" ? "" : value)}
-      />
-      <TimeButtons
-        value={time}
-        onChange={(value) => changeParam("time", value === "all" ? "" : value)}
-      />
+
+      <Group>
+        <ColorButtons
+          value={color}
+          onChange={(value) =>
+            changeParam("color", value === "all" ? "" : value)
+          }
+        />
+        <TimeButtons
+          value={time}
+          onChange={(value) =>
+            changeParam("time", value === "all" ? "" : value)
+          }
+        />
+      </Group>
+
       <TextInput
         label="Opening"
         placeholder="e.g. Sicilian"
