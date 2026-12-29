@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router";
-import type { OpeningStats } from "../utils/getOpeningStats";
+import type { OpeningStats } from "../types/opening";
 
 interface OpeningsTableProps {
   openings: OpeningStats[];

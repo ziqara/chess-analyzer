@@ -1,21 +1,9 @@
 import axios from "axios";
-import type { Game } from "../utils/getResult";
+import type { Game, Games } from "../types/game";
+import type { PlayerStats } from "../types/player";
 
 interface Archives {
   archives: string[];
-}
-
-interface Games {
-  games: Game[];
-}
-
-interface LastElo {
-  last: { rating: number };
-}
-export interface PlayerStats {
-  chess_rapid?: LastElo;
-  chess_bullet?: LastElo;
-  chess_blitz?: LastElo;
 }
 
 export async function getPlayerStats(nick: string): Promise<PlayerStats> {

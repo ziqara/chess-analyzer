@@ -1,4 +1,4 @@
-export type ColorFilter = "all" | "black" | "white";
+type ColorFilter = "all" | "black" | "white";
 
 interface ColorButtonsProps {
   onChange: (value: ColorFilter) => void;

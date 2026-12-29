@@ -1,4 +1,4 @@
-import type { OpeningStats } from "../utils/getOpeningStats";
+import type { OpeningStats } from "../types/opening";
 
 interface OpeningHighlightsProps {
   openings: OpeningStats[];

@@ -1,4 +1,4 @@
-type GameResult = "win" | "draw" | "loss";
+import type { Game, GameResult } from "../types/game";
 
 const drawResults = [
   "agreed",
@@ -8,20 +8,6 @@ const drawResults = [
   "50move",
   "timevsinsufficient",
 ];
-
-type Player = {
-  username: string;
-  result: string;
-};
-
-export interface Game {
-  white: Player;
-  black: Player;
-  eco?: string;
-  url?: string;
-  time_class: string;
-  end_time: number;
-}
 
 export function getColor(game: Game, nick: string): "white" | "black" {
   if (nick.toLowerCase() === game.black.username.toLowerCase()) {
