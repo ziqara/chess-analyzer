@@ -9,7 +9,7 @@ import { getColor } from "../utils/getResult";
 import { ColorButtons } from "../components/ColorButtons";
 import { OpeningHighlights } from "../components/OpeningHighlights";
 import { TimeButtons } from "../components/TimeButtons";
-import { Group, Input, TextInput } from "@mantine/core";
+import { Group, Input, Stack, TextInput } from "@mantine/core";
 
 export function PlayerPage() {
   const { nick = "" } = useParams();
@@ -71,43 +71,45 @@ export function PlayerPage() {
         Shown: {visibleGames.length} of {games.length}
       </p>
 
-      <OpeningHighlights openings={openings} />
+      <Stack>
+        <OpeningHighlights openings={openings} />
 
-      <Group>
-        <ColorButtons
-          value={color}
-          onChange={(value) =>
-            changeParam("color", value === "all" ? "" : value)
+        <Group>
+          <ColorButtons
+            value={color}
+            onChange={(value) =>
+              changeParam("color", value === "all" ? "" : value)
+            }
+          />
+          <TimeButtons
+            value={time}
+            onChange={(value) =>
+              changeParam("time", value === "all" ? "" : value)
+            }
+          />
+        </Group>
+
+        <TextInput
+          label="Opening"
+          placeholder="e.g. Sicilian"
+          rightSection={
+            openingSearch !== "" && (
+              <Input.ClearButton
+                aria-label="Clear"
+                onClick={() => changeParam("q", "")}
+              />
+            )
           }
+          value={openingSearch}
+          onChange={(e) => changeParam("q", e.target.value)}
         />
-        <TimeButtons
-          value={time}
-          onChange={(value) =>
-            changeParam("time", value === "all" ? "" : value)
-          }
-        />
-      </Group>
 
-      <TextInput
-        label="Opening"
-        placeholder="e.g. Sicilian"
-        rightSection={
-          openingSearch !== "" && (
-            <Input.ClearButton
-              aria-label="Clear"
-              onClick={() => changeParam("q", "")}
-            />
-          )
-        }
-        value={openingSearch}
-        onChange={(e) => changeParam("q", e.target.value)}
-      />
-
-      {visibleOpenings.length === 0 ? (
-        <p>No games for these filters</p>
-      ) : (
-        <OpeningsTable openings={visibleOpenings} nick={nick} />
-      )}
+        {visibleOpenings.length === 0 ? (
+          <p>No games for these filters</p>
+        ) : (
+          <OpeningsTable openings={visibleOpenings} nick={nick} />
+        )}
+      </Stack>
     </div>
   );
 }
