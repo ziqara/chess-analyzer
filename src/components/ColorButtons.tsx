@@ -6,10 +6,11 @@ interface ColorButtonsProps {
 
 export function ColorButtons({ onChange }: ColorButtonsProps) {
   return (
-    <div className="colorButtons">
+    <fieldset className="colorButtons">
+      <legend>Color</legend>
       <button onClick={() => onChange("all")}>All</button>
       <button onClick={() => onChange("black")}>Black</button>
       <button onClick={() => onChange("white")}>White</button>
-    </div>
+    </fieldset>
   );
 }

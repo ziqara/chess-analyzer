@@ -77,11 +77,16 @@ export function PlayerPage() {
       <TimeButtons
         onChange={(value) => changeParam("time", value === "all" ? "" : value)}
       />
-      <input
-        placeholder="opening..."
-        value={openingSearch}
-        onChange={(e) => changeParam("q", e.target.value)}
-      />
+      <label>
+        Opening
+        <input
+          placeholder="e.g. Sicilian"
+          type="search"
+          value={openingSearch}
+          onChange={(e) => changeParam("q", e.target.value)}
+        />
+      </label>
+
       {visibleOpenings.length === 0 ? (
         <p>No games for these filters</p>
       ) : (

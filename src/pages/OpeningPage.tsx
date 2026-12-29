@@ -8,8 +8,8 @@ export function OpeningPage() {
   const { nick = "", opening = "" } = useParams();
   const { data: games, isPending, isError } = usePlayerGames(nick);
 
-  if (isPending) return <h1>Loading...</h1>;
-  if (isError) return <h1>Error...</h1>;
+  if (isPending) return <p>Loading...</p>;
+  if (isError) return <p>Error...</p>;
 
   const openingGames = games
     .filter((game) => getOpeningName(game.eco) === opening)
