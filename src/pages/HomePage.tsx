@@ -4,10 +4,8 @@ import { SearchForm } from "../components/SearchForm";
 export function HomePage() {
   return (
     <Box py="18rem">
-      <Title ta="center">
-        See which openings a player wins and loses with
-        <SearchForm />
-      </Title>
+      <Title ta="center">See which openings a player wins and loses with</Title>
+      <SearchForm />
     </Box>
   );
 }
