@@ -1,3 +1,4 @@
+import { Button, Group, TextInput } from "@mantine/core";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -15,17 +16,18 @@ export function SearchForm() {
   }
   return (
     <form onSubmit={handleSearch}>
-      <input
-        ref={inputRef}
-        type="search"
-        autoComplete="off"
-        spellCheck={false}
-        aria-label="Chess.com username"
-        placeholder="Chess.com username"
-        value={nick}
-        onChange={(e) => setNick(e.target.value)}
-      />
-      <button>Search</button>
+      <Group justify="center" py="md">
+        <TextInput
+          ref={inputRef}
+          autoComplete="off"
+          spellCheck={false}
+          aria-label="Chess.com username"
+          placeholder="Chess.com username"
+          value={nick}
+          onChange={(e) => setNick(e.target.value)}
+        />
+        <Button type="submit">Search</Button>
+      </Group>
     </form>
   );
 }

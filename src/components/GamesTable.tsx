@@ -1,3 +1,4 @@
+import { Table } from "@mantine/core";
 import type { Game } from "../types/game";
 import { getColor, getResult } from "../utils/getResult";
 
@@ -8,31 +9,31 @@ interface GamesTableProps {
 
 export function GamesTable({ games, nick }: GamesTableProps) {
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Color</th>
-          <th>Result</th>
-          <th>Link</th>
-        </tr>
-      </thead>
-      <tbody>
+    <Table striped highlightOnHover>
+      <Table.Thead>
+        <Table.Tr>
+          <Table.Th>Date</Table.Th>
+          <Table.Th>Color</Table.Th>
+          <Table.Th>Result</Table.Th>
+          <Table.Th>Link</Table.Th>
+        </Table.Tr>
+      </Table.Thead>
+      <Table.Tbody>
         {games.map((game) => (
-          <tr key={game.url}>
-            <td>
+          <Table.Tr key={game.url}>
+            <Table.Td>
               {new Date(game.end_time * 1000).toLocaleDateString("en-GB")}
-            </td>
-            <td>{getColor(game, nick)}</td>
-            <td>{getResult(game, nick)}</td>
-            <td>
+            </Table.Td>
+            <Table.Td>{getColor(game, nick)}</Table.Td>
+            <Table.Td>{getResult(game, nick)}</Table.Td>
+            <Table.Td>
               <a href={game.url} target="_blank" rel="noreferrer">
                 open game
               </a>
-            </td>
-          </tr>
+            </Table.Td>
+          </Table.Tr>
         ))}
-      </tbody>
-    </table>
+      </Table.Tbody>
+    </Table>
   );
 }

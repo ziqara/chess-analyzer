@@ -1,10 +1,11 @@
+import { Box, Title } from "@mantine/core";
 import { SearchForm } from "../components/SearchForm";
 
 export function HomePage() {
   return (
-    <div>
-      <h1>See which openings a player wins and loses with</h1>
+    <Box py="18rem">
+      <Title ta="center">See which openings a player wins and loses with</Title>
       <SearchForm />
-    </div>
+    </Box>
   );
 }
