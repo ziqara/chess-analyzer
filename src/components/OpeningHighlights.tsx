@@ -1,4 +1,6 @@
+import { Group } from "@mantine/core";
 import type { OpeningStats } from "../types/opening";
+import { HighlightCard } from "./HighlightCard";
 
 interface OpeningHighlightsProps {
   openings: OpeningStats[];
@@ -16,13 +18,9 @@ export function OpeningHighlights({ openings }: OpeningHighlightsProps) {
   const worst = bestOpenings.at(-1)!;
 
   return (
-    <div>
-      <p>
-        Best: {best.name}, {best.winrate}% ({best.games} games)
-      </p>
-      <p>
-        Worst: {worst.name}, {worst.winrate}% ({worst.games} games)
-      </p>
-    </div>
+    <Group>
+      <HighlightCard label="Best" opening={best} />
+      <HighlightCard label="Worst" opening={worst} />
+    </Group>
   );
 }
