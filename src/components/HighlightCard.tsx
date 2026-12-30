@@ -4,16 +4,23 @@ import type { OpeningStats } from "../types/opening";
 interface HighlightCardProps {
   label: string;
   opening: OpeningStats;
+  color: string;
 }
 
-export function HighlightCard({ label, opening }: HighlightCardProps) {
+export function HighlightCard({ label, opening, color }: HighlightCardProps) {
   return (
-    <Paper withBorder p="sm" ta="center" miw={80}>
+    <Paper withBorder p="sm" ta="center">
       <Text size="sm" c="dimmed">
         {label}
       </Text>
-      <Text size="xl" fw={700}>
-        {`${opening.name} · ${opening.winrate}% · ${opening.games} games`}
+      <Text size="lg" fw={700}>
+        {opening.name}
+      </Text>
+      <Text size="xl" fw={700} c={color}>
+        {opening.winrate}%
+      </Text>
+      <Text size="sm" c="dimmed">
+        {opening.games} games
       </Text>
     </Paper>
   );

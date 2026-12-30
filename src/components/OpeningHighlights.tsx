@@ -1,4 +1,4 @@
-import { Group } from "@mantine/core";
+import { SimpleGrid } from "@mantine/core";
 import type { OpeningStats } from "../types/opening";
 import { HighlightCard } from "./HighlightCard";
 
@@ -18,9 +18,9 @@ export function OpeningHighlights({ openings }: OpeningHighlightsProps) {
   const worst = bestOpenings.at(-1)!;
 
   return (
-    <Group>
-      <HighlightCard label="Best" opening={best} />
-      <HighlightCard label="Worst" opening={worst} />
-    </Group>
+    <SimpleGrid cols={2}>
+      <HighlightCard label="Best" opening={best} color="green" />
+      <HighlightCard label="Worst" opening={worst} color="red" />
+    </SimpleGrid>
   );
 }
