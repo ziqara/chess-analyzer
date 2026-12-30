@@ -13,10 +13,10 @@ export function OpeningHighlights({ openings }: OpeningHighlightsProps) {
     .filter((opening) => opening.games >= MIN_GAMES)
     .sort((a, b) => b.winrate - a.winrate);
 
-  const hasEnogh = bestOpenings.length < 2;
+  const hasEnough = bestOpenings.length >= 2;
 
-  const best = hasEnogh ? bestOpenings[0] : undefined;
-  const worst = hasEnogh ? bestOpenings.at(-1) : undefined;
+  const best = hasEnough ? bestOpenings[0] : undefined;
+  const worst = hasEnough ? bestOpenings.at(-1) : undefined;
 
   return (
     <SimpleGrid cols={2}>

@@ -17,10 +17,10 @@ export function HighlightCard({ label, opening, color }: HighlightCardProps) {
         {opening?.name ?? "-"}
       </Text>
       <Text size="xl" fw={700} c={color}>
-        {opening ? `${opening?.winrate}%` : "-"}
+        {opening ? `${opening.winrate}%` : "-"}
       </Text>
       <Text size="sm" c="dimmed">
-        {opening ? `${opening?.games} games` : "not enough games"}
+        {opening ? `${opening.games} games` : "not enough games"}
       </Text>
     </Paper>
   );
