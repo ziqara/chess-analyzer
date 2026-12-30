@@ -1,4 +1,4 @@
-import { SegmentedControl } from "@mantine/core";
+import { Fieldset, SegmentedControl } from "@mantine/core";
 interface TimeButtonsProps {
   value: string;
   onChange: (value: string) => void;
@@ -6,18 +6,17 @@ interface TimeButtonsProps {
 
 export function TimeButtons({ onChange, value }: TimeButtonsProps) {
   return (
-    <fieldset className="timeButtons">
-      <legend>Time</legend>
+    <Fieldset legend="Time" variant="unstyled">
       <SegmentedControl
         value={value}
         onChange={onChange}
         data={[
           { label: "All", value: "all" },
-          { label: "Blitz", value: "blitz" },
           { label: "Rapid", value: "rapid" },
+          { label: "Blitz", value: "blitz" },
           { label: "Bullet", value: "bullet" },
         ]}
       />
-    </fieldset>
+    </Fieldset>
   );
 }

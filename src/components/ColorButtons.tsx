@@ -1,4 +1,4 @@
-import { SegmentedControl } from "@mantine/core";
+import { Fieldset, SegmentedControl } from "@mantine/core";
 
 interface ColorButtonsProps {
   onChange: (value: string) => void;
@@ -7,8 +7,7 @@ interface ColorButtonsProps {
 
 export function ColorButtons({ onChange, value }: ColorButtonsProps) {
   return (
-    <fieldset className="colorButtons">
-      <legend>Color</legend>
+    <Fieldset legend="Color" variant="unstyled">
       <SegmentedControl
         value={value}
         onChange={onChange}
@@ -18,6 +17,6 @@ export function ColorButtons({ onChange, value }: ColorButtonsProps) {
           { label: "White", value: "white" },
         ]}
       ></SegmentedControl>
-    </fieldset>
+    </Fieldset>
   );
 }
