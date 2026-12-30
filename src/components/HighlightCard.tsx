@@ -3,7 +3,7 @@ import type { OpeningStats } from "../types/opening";
 
 interface HighlightCardProps {
   label: string;
-  opening: OpeningStats;
+  opening?: OpeningStats;
   color: string;
 }
 
@@ -14,13 +14,13 @@ export function HighlightCard({ label, opening, color }: HighlightCardProps) {
         {label}
       </Text>
       <Text size="lg" fw={700}>
-        {opening.name}
+        {opening?.name ?? "-"}
       </Text>
       <Text size="xl" fw={700} c={color}>
-        {opening.winrate}%
+        {opening ? `${opening?.winrate}%` : "-"}
       </Text>
       <Text size="sm" c="dimmed">
-        {opening.games} games
+        {opening ? `${opening?.games} games` : "not enough games"}
       </Text>
     </Paper>
   );

@@ -66,11 +66,9 @@ export function PlayerPage() {
   return (
     <div>
       <PlayerHeader nick={nick} stats={stats} />
-
       <p>
         Shown: {visibleGames.length} of {games.length}
       </p>
-
       <Stack>
         <OpeningHighlights openings={openings} />
 
