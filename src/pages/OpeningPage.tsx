@@ -1,4 +1,4 @@
-import { Link, useLocation, useParams } from "react-router";
+import { Link, useLocation, useParams, useSearchParams } from "react-router";
 import { usePlayerGames } from "../hooks/usePlayerGames";
 import { getOpeningName } from "../utils/getOpeningName";
 import { getWinrate } from "../utils/getWinrate";
@@ -8,18 +8,27 @@ import { getResultCounts } from "../utils/getResultCounts";
 import { Group, Title, Anchor } from "@mantine/core";
 import { PageLoader } from "../components/PageLoader";
 import { ErrorMessage } from "../components/ErrorMessage";
+import { filterGames } from "../utils/filterGames";
 
 export function OpeningPage() {
   const { nick = "", opening = "" } = useParams();
 
-  const { state } = useLocation();
+  const { search } = useLocation();
+
+  const [searchParams] = useSearchParams();
+
+  const time = searchParams.get("time") ?? "all";
+
+  const color = searchParams.get("color") ?? "all";
 
   const { data: games, isPending, isError } = usePlayerGames(nick);
 
   if (isPending) return <PageLoader />;
   if (isError) return <ErrorMessage />;
 
-  const openingGames = games
+  const visibleGames = filterGames(games, nick, color, time);
+
+  const openingGames = visibleGames
     .filter((game) => getOpeningName(game.eco) === opening)
     .toReversed();
 
@@ -32,7 +41,7 @@ export function OpeningPage() {
       </Title>
 
       <Group justify="center" pb="lg">
-        <Anchor component={Link} to={`/player/${nick}${state?.search ?? ""}`}>
+        <Anchor component={Link} to={`/player/${nick}${search}`}>
           ← {nick}
         </Anchor>
       </Group>
