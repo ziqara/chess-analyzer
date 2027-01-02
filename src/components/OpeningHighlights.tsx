@@ -10,7 +10,10 @@ const MIN_GAMES = 10;
 
 export function OpeningHighlights({ openings }: OpeningHighlightsProps) {
   const bestOpenings = openings
-    .filter((opening) => opening.games >= MIN_GAMES)
+    .filter(
+      (opening) =>
+        opening.games >= MIN_GAMES && opening.name !== "Unknown opening",
+    )
     .sort((a, b) => b.winrate - a.winrate);
 
   const hasEnough = bestOpenings.length >= 2;
