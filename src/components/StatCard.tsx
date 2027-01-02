@@ -5,14 +5,14 @@ interface StatCardProps {
   value?: number | string;
 }
 
-export function StatCard({ label, value: rating }: StatCardProps) {
+export function StatCard({ label, value }: StatCardProps) {
   return (
     <Paper withBorder p="sm" ta="center" miw={80}>
       <Text size="sm" c="dimmed">
         {label}
       </Text>
       <Text size="xl" fw={700}>
-        {rating ?? "-"}
+        {value ?? "-"}
       </Text>
     </Paper>
   );
