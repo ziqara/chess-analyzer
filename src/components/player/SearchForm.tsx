@@ -1,6 +1,7 @@
-import { Button, Group, TextInput } from "@mantine/core";
+import { ActionIcon, Group, TextInput } from "@mantine/core";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
+import { IconSearch } from "@tabler/icons-react";
 
 export function SearchForm() {
   const [nick, setNick] = useState<string>("");
@@ -25,8 +26,13 @@ export function SearchForm() {
           placeholder="Chess.com username"
           value={nick}
           onChange={(e) => setNick(e.target.value)}
+          rightSectionPointerEvents="all"
+          rightSection={
+            <ActionIcon aria-label="Search" type="submit">
+              <IconSearch size={20} />
+            </ActionIcon>
+          }
         />
-        <Button type="submit">Search</Button>
       </Group>
     </form>
   );
