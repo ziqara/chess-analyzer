@@ -1,7 +1,7 @@
 import { Routes, Route, useLocation } from "react-router";
 import { HomePage } from "./pages/HomePage";
 import { PlayerPage } from "./pages/PlayerPage";
-import { SearchForm } from "./components/SearchForm";
+import { SearchForm } from "./components/player/SearchForm";
 import { OpeningPage } from "./pages/OpeningPage";
 import { Container } from "@mantine/core";
 

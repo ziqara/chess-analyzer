@@ -1,5 +1,5 @@
 import { Box, Title } from "@mantine/core";
-import { SearchForm } from "@/components/SearchForm";
+import { SearchForm } from "@/components/player/SearchForm";
 
 export function HomePage() {
   return (
