@@ -29,8 +29,7 @@ export function OpeningsTable({ openings, nick }: OpeningsTableProps) {
               <Table.Td>
                 <Anchor
                   component={Link}
-                  to={`/player/${nick}/openings/${encodeURIComponent(opening.name)}`}
-                  state={{ search: search }}
+                  to={`/player/${nick}/openings/${encodeURIComponent(opening.name)}${search}`}
                   inherit
                 >
                   {opening.name}
