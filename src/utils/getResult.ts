@@ -1,4 +1,4 @@
-import type { Game, GameResult } from "../types/game";
+import type { Game, GameResult } from "@/types/game";
 
 const drawResults = [
   "agreed",

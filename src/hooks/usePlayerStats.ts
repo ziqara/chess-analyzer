@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getPlayerStats } from "../api/chessCom";
+import { getPlayerStats } from "@/api/chessCom";
 
 export function usePlayerStats(nick: string) {
   return useQuery({

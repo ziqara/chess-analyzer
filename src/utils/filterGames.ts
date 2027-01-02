@@ -1,4 +1,4 @@
-import type { Game } from "../types/game";
+import type { Game } from "@/types/game";
 import { getColor } from "./getResult";
 
 export function filterGames(

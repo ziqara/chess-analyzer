@@ -1,5 +1,5 @@
 import { Anchor, Group, Title } from "@mantine/core";
-import type { PlayerStats } from "../types/player";
+import type { PlayerStats } from "@/types/player";
 import { StatCard } from "./StatCard";
 
 interface PlayerHeaderProps {

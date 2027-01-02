@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router";
-import type { OpeningStats } from "../types/opening";
+import type { OpeningStats } from "@/types/opening";
 import { Anchor, Table } from "@mantine/core";
 
 interface OpeningsTableProps {
