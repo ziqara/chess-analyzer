@@ -1,6 +1,6 @@
 import axios from "axios";
-import type { Game, Games } from "../types/game";
-import type { PlayerStats } from "../types/player";
+import type { Game, Games } from "@/types/game";
+import type { PlayerStats } from "@/types/player";
 
 interface Archives {
   archives: string[];

@@ -1,5 +1,5 @@
-import type { Game } from "../types/game";
-import type { OpeningCounts, OpeningStats } from "../types/opening";
+import type { Game } from "@/types/game";
+import type { OpeningCounts, OpeningStats } from "@/types/opening";
 import { getOpeningName } from "./getOpeningName";
 import { getResult } from "./getResult";
 

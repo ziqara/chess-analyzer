@@ -1,14 +1,14 @@
 import { Link, useLocation, useParams, useSearchParams } from "react-router";
-import { usePlayerGames } from "../hooks/usePlayerGames";
-import { getOpeningName } from "../utils/getOpeningName";
-import { getWinrate } from "../utils/getWinrate";
-import { GamesTable } from "../components/GamesTable";
-import { StatCard } from "../components/StatCard";
-import { getResultCounts } from "../utils/getResultCounts";
+import { usePlayerGames } from "@/hooks/usePlayerGames";
+import { getOpeningName } from "@/utils/getOpeningName";
+import { getWinrate } from "@/utils/getWinrate";
+import { GamesTable } from "@/components/openings/GamesTable";
+import { StatCard } from "@/components/ui/StatCard";
+import { getResultCounts } from "@/utils/getResultCounts";
 import { Group, Title, Anchor } from "@mantine/core";
-import { PageLoader } from "../components/PageLoader";
-import { ErrorMessage } from "../components/ErrorMessage";
-import { filterGames } from "../utils/filterGames";
+import { PageLoader } from "@/components/ui/PageLoader";
+import { ErrorMessage } from "@/components/ui/ErrorMessage";
+import { filterGames } from "@/utils/filterGames";
 
 export function OpeningPage() {
   const { nick = "", opening = "" } = useParams();

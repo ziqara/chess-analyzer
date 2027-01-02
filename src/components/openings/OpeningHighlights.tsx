@@ -1,7 +1,7 @@
 import { SimpleGrid } from "@mantine/core";
-import type { OpeningStats } from "../types/opening";
+import type { OpeningStats } from "@/types/opening";
 import { HighlightCard } from "./HighlightCard";
-import { UNKNOWN_OPENING } from "../utils/getOpeningName";
+import { UNKNOWN_OPENING } from "@/utils/getOpeningName";
 
 interface OpeningHighlightsProps {
   openings: OpeningStats[];

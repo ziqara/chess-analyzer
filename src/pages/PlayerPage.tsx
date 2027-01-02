@@ -1,17 +1,17 @@
 import { Link, useParams, useSearchParams } from "react-router";
 import axios from "axios";
-import { getOpeningStats } from "../utils/getOpeningStats";
-import { OpeningsTable } from "../components/OpeningsTable";
-import { PlayerHeader } from "../components/PlayerHeader";
-import { usePlayerStats } from "../hooks/usePlayerStats";
-import { usePlayerGames } from "../hooks/usePlayerGames";
-import { ColorButtons } from "../components/ColorButtons";
-import { OpeningHighlights } from "../components/OpeningHighlights";
-import { TimeButtons } from "../components/TimeButtons";
+import { getOpeningStats } from "@/utils/getOpeningStats";
+import { OpeningsTable } from "@/components/openings/OpeningsTable";
+import { PlayerHeader } from "@/components/player/PlayerHeader";
+import { usePlayerStats } from "@/hooks/usePlayerStats";
+import { usePlayerGames } from "@/hooks/usePlayerGames";
+import { ColorButtons } from "@/components/player/ColorButtons";
+import { OpeningHighlights } from "@/components/openings/OpeningHighlights";
+import { TimeButtons } from "@/components/player/TimeButtons";
 import { Anchor, Group, Input, Stack, TextInput } from "@mantine/core";
-import { PageLoader } from "../components/PageLoader";
-import { ErrorMessage } from "../components/ErrorMessage";
-import { filterGames } from "../utils/filterGames";
+import { PageLoader } from "@/components/ui/PageLoader";
+import { ErrorMessage } from "@/components/ui/ErrorMessage";
+import { filterGames } from "@/utils/filterGames";
 
 export function PlayerPage() {
   const { nick = "" } = useParams();

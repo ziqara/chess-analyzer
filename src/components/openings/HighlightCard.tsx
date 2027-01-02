@@ -1,5 +1,5 @@
 import { Paper, Text } from "@mantine/core";
-import type { OpeningStats } from "../types/opening";
+import type { OpeningStats } from "@/types/opening";
 
 interface HighlightCardProps {
   label: string;

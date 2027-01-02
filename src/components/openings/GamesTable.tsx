@@ -1,6 +1,6 @@
 import { Anchor, Table } from "@mantine/core";
-import type { Game } from "../types/game";
-import { getColor, getResult } from "../utils/getResult";
+import type { Game } from "@/types/game";
+import { getColor, getResult } from "@/utils/getResult";
 
 interface GamesTableProps {
   games: Game[];
