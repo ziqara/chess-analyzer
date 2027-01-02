@@ -1,6 +1,6 @@
 import { Link, useLocation, useParams, useSearchParams } from "react-router";
 import { usePlayerGames } from "@/hooks/usePlayerGames";
-import { getOpeningName } from "@/utils/getOpeningName";
+import { getOpeningName, UNKNOWN_OPENING } from "@/utils/getOpeningName";
 import { getWinrate } from "@/utils/getWinrate";
 import { GamesTable } from "@/components/openings/GamesTable";
 import { StatCard } from "@/components/ui/StatCard";
@@ -9,6 +9,7 @@ import { Group, Title, Anchor } from "@mantine/core";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { ErrorMessage } from "@/components/ui/ErrorMessage";
 import { filterGames } from "@/utils/filterGames";
+import { IconLinkQuestion } from "@tabler/icons-react";
 
 export function OpeningPage() {
   const { nick = "", opening = "" } = useParams();
@@ -34,10 +35,21 @@ export function OpeningPage() {
 
   const resultCounts = getResultCounts(openingGames, nick);
 
+  const openingUrl = `https://www.chess.com/openings/${opening.replaceAll(" ", "-")}`;
+
   return (
     <>
       <Title ta="center" pb="lg">
-        {opening}
+        {opening}{" "}
+        {opening !== UNKNOWN_OPENING && (
+          <Anchor
+            href={openingUrl}
+            aria-label="About this opening"
+            target="_blank"
+          >
+            <IconLinkQuestion stroke={2} />
+          </Anchor>
+        )}
       </Title>
 
       <Group justify="center" pb="lg">
