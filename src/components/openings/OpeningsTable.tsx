@@ -12,15 +12,17 @@ export function OpeningsTable({ openings, nick }: OpeningsTableProps) {
 
   return (
     <Table.ScrollContainer minWidth={500}>
-      <Table striped highlightOnHover>
+      <Table striped highlightOnHover layout="fixed" ta="center">
         <Table.Thead>
           <Table.Tr>
-            <Table.Th>Name</Table.Th>
-            <Table.Th>Games</Table.Th>
-            <Table.Th>Wins</Table.Th>
-            <Table.Th>Draws</Table.Th>
-            <Table.Th>Losses</Table.Th>
-            <Table.Th>Winrate</Table.Th>
+            <Table.Th ta="center" w="35%">
+              Name
+            </Table.Th>
+            <Table.Th ta="center">Games</Table.Th>
+            <Table.Th ta="center">Wins</Table.Th>
+            <Table.Th ta="center">Draws</Table.Th>
+            <Table.Th ta="center">Losses</Table.Th>
+            <Table.Th ta="center">Winrate</Table.Th>
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>

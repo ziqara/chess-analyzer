@@ -8,7 +8,7 @@ import { usePlayerGames } from "@/hooks/usePlayerGames";
 import { ColorButtons } from "@/components/player/ColorButtons";
 import { OpeningHighlights } from "@/components/openings/OpeningHighlights";
 import { TimeButtons } from "@/components/player/TimeButtons";
-import { Anchor, Group, Input, Stack, TextInput } from "@mantine/core";
+import { Anchor, Group, Input, Stack, TextInput, Text } from "@mantine/core";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { ErrorMessage } from "@/components/ui/ErrorMessage";
 import { filterGames } from "@/utils/filterGames";
@@ -64,13 +64,13 @@ export function PlayerPage() {
   return (
     <div>
       <PlayerHeader nick={nick} stats={stats} />
-      <p>
+      <Text ta="center" c="dimmed" my="md">
         Shown: {visibleGames.length} of {games.length}
-      </p>
+      </Text>
       <Stack>
         <OpeningHighlights openings={openings} />
 
-        <Group>
+        <Group justify="center" py="lg">
           <ColorButtons
             value={color}
             onChange={(value) =>
