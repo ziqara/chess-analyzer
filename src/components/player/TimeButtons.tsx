@@ -6,7 +6,7 @@ interface TimeButtonsProps {
 
 export function TimeButtons({ onChange, value }: TimeButtonsProps) {
   return (
-    <Fieldset legend="Time" variant="unstyled">
+    <Fieldset legend="Time" ta="center" variant="unstyled">
       <SegmentedControl
         value={value}
         onChange={onChange}

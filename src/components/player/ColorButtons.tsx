@@ -7,7 +7,7 @@ interface ColorButtonsProps {
 
 export function ColorButtons({ onChange, value }: ColorButtonsProps) {
   return (
-    <Fieldset legend="Color" variant="unstyled">
+    <Fieldset legend="Color" ta="center" variant="unstyled">
       <SegmentedControl
         value={value}
         onChange={onChange}

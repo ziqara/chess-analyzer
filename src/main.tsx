@@ -6,6 +6,7 @@ import "./index.css";
 import App from "./App.tsx";
 import { BrowserRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import "@fontsource/montserrat/800.css";
 
 const queryClient = new QueryClient();
 
