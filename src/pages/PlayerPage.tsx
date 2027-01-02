@@ -5,13 +5,13 @@ import { OpeningsTable } from "../components/OpeningsTable";
 import { PlayerHeader } from "../components/PlayerHeader";
 import { usePlayerStats } from "../hooks/usePlayerStats";
 import { usePlayerGames } from "../hooks/usePlayerGames";
-import { getColor } from "../utils/getResult";
 import { ColorButtons } from "../components/ColorButtons";
 import { OpeningHighlights } from "../components/OpeningHighlights";
 import { TimeButtons } from "../components/TimeButtons";
 import { Anchor, Group, Input, Stack, TextInput } from "@mantine/core";
 import { PageLoader } from "../components/PageLoader";
 import { ErrorMessage } from "../components/ErrorMessage";
+import { filterGames } from "../utils/filterGames";
 
 export function PlayerPage() {
   const { nick = "" } = useParams();
@@ -53,11 +53,7 @@ export function PlayerPage() {
     setSearchParams(next, { replace: true });
   }
 
-  const visibleGames = games.filter((game) => {
-    const colorMatches = color === "all" || getColor(game, nick) === color;
-    const timeMatches = time === "all" || game.time_class === time;
-    return colorMatches && timeMatches;
-  });
+  const visibleGames = filterGames(games, nick, color, time);
 
   const openings = getOpeningStats(visibleGames, nick);
 
