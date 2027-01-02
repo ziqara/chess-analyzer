@@ -3,7 +3,7 @@ import { HomePage } from "./pages/HomePage";
 import { PlayerPage } from "./pages/PlayerPage";
 import { SearchForm } from "./components/player/SearchForm";
 import { OpeningPage } from "./pages/OpeningPage";
-import { Container } from "@mantine/core";
+import { Container, Title } from "@mantine/core";
 
 function App() {
   const { pathname } = useLocation();
@@ -22,7 +22,7 @@ function App() {
 
             <Route
               path="*"
-              element={<h1 className="notFound">Not Found</h1>}
+              element={<Title ta="center">Not Found</Title>}
             ></Route>
           </Routes>
         </Container>
