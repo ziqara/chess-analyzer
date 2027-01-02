@@ -1,6 +1,6 @@
 import { Anchor, Group, Title } from "@mantine/core";
 import type { PlayerStats } from "@/types/player";
-import { StatCard } from "../ui/StatCard";
+import { StatCard } from "@/components/ui/StatCard";
 
 interface PlayerHeaderProps {
   nick: string;
