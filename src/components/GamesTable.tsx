@@ -1,4 +1,4 @@
-import { Table } from "@mantine/core";
+import { Anchor, Table } from "@mantine/core";
 import type { Game } from "../types/game";
 import { getColor, getResult } from "../utils/getResult";
 
@@ -27,9 +27,9 @@ export function GamesTable({ games, nick }: GamesTableProps) {
             <Table.Td>{getColor(game, nick)}</Table.Td>
             <Table.Td>{getResult(game, nick)}</Table.Td>
             <Table.Td>
-              <a href={game.url} target="_blank" rel="noreferrer">
+              <Anchor href={game.url} target="_blank" rel="noreferrer" inherit>
                 open game
-              </a>
+              </Anchor>
             </Table.Td>
           </Table.Tr>
         ))}

@@ -9,9 +9,11 @@ const lastWordsOfEco = [
   "System",
 ];
 
+export const UNKNOWN_OPENING = "Unknown opening";
+
 export function getOpeningName(openingUrl?: string): string {
   if (openingUrl === undefined) {
-    return "Unknown opening";
+    return UNKNOWN_OPENING;
   }
   const slug = openingUrl.split("/openings/")[1].split("...")[0];
 

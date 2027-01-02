@@ -3,6 +3,11 @@ import { usePlayerGames } from "../hooks/usePlayerGames";
 import { getOpeningName } from "../utils/getOpeningName";
 import { getWinrate } from "../utils/getWinrate";
 import { GamesTable } from "../components/GamesTable";
+import { StatCard } from "../components/StatCard";
+import { getResultCounts } from "../utils/getResultCounts";
+import { Group, Title, Anchor } from "@mantine/core";
+import { PageLoader } from "../components/PageLoader";
+import { ErrorMessage } from "../components/ErrorMessage";
 
 export function OpeningPage() {
   const { nick = "", opening = "" } = useParams();
@@ -11,19 +16,39 @@ export function OpeningPage() {
 
   const { data: games, isPending, isError } = usePlayerGames(nick);
 
-  if (isPending) return <p>Loading...</p>;
-  if (isError) return <p>Error...</p>;
+  if (isPending) return <PageLoader />;
+  if (isError) return <ErrorMessage />;
 
   const openingGames = games
     .filter((game) => getOpeningName(game.eco) === opening)
     .toReversed();
 
+  const resultCounts = getResultCounts(openingGames, nick);
+
   return (
-    <div>
-      <h1>{opening}</h1>
-      <p>{`${nick} · ${openingGames.length} games · ${getWinrate(openingGames, nick)}% wins`}</p>
-      <Link to={`/player/${nick}${state?.search ?? ""}`}>Back</Link>
+    <>
+      <Title ta="center" pb="lg">
+        {opening}
+      </Title>
+
+      <Group justify="center" pb="lg">
+        <Anchor component={Link} to={`/player/${nick}${state?.search ?? ""}`}>
+          ← {nick}
+        </Anchor>
+      </Group>
+
+      <Group justify="center" pb="lg">
+        <StatCard label="Games" value={openingGames.length} />
+        <StatCard label="Wins" value={resultCounts.wins} />
+        <StatCard label="Draws" value={resultCounts.draws} />
+        <StatCard label="Losses" value={resultCounts.losses} />
+        <StatCard
+          label="Winrate"
+          value={`${getWinrate(openingGames, nick)}%`}
+        />
+      </Group>
+
       <GamesTable games={openingGames} nick={nick} />
-    </div>
+    </>
   );
 }

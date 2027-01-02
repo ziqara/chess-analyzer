@@ -1,18 +1,18 @@
 import { Paper, Text } from "@mantine/core";
 
-interface RatingCardProps {
+interface StatCardProps {
   label: string;
-  rating?: number;
+  value?: number | string;
 }
 
-export function RatingCard({ label, rating }: RatingCardProps) {
+export function StatCard({ label, value }: StatCardProps) {
   return (
     <Paper withBorder p="sm" ta="center" miw={80}>
       <Text size="sm" c="dimmed">
         {label}
       </Text>
       <Text size="xl" fw={700}>
-        {rating ?? "-"}
+        {value ?? "-"}
       </Text>
     </Paper>
   );

@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router";
 import type { OpeningStats } from "../types/opening";
-import { Table } from "@mantine/core";
+import { Anchor, Table } from "@mantine/core";
 
 interface OpeningsTableProps {
   openings: OpeningStats[];
@@ -27,12 +27,14 @@ export function OpeningsTable({ openings, nick }: OpeningsTableProps) {
           {openings.map((opening) => (
             <Table.Tr key={opening.name}>
               <Table.Td>
-                <Link
+                <Anchor
+                  component={Link}
                   to={`/player/${nick}/openings/${encodeURIComponent(opening.name)}`}
                   state={{ search: search }}
+                  inherit
                 >
                   {opening.name}
-                </Link>
+                </Anchor>
               </Table.Td>
               <Table.Td>{opening.games}</Table.Td>
               <Table.Td>{opening.wins}</Table.Td>
