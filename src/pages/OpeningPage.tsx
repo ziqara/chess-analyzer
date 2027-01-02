@@ -6,6 +6,8 @@ import { GamesTable } from "../components/GamesTable";
 import { StatCard } from "../components/StatCard";
 import { getResultCounts } from "../utils/getResultCounts";
 import { Group, Title, Anchor } from "@mantine/core";
+import { PageLoader } from "../components/PageLoader";
+import { ErrorMessage } from "../components/ErrorMessage";
 
 export function OpeningPage() {
   const { nick = "", opening = "" } = useParams();
@@ -14,8 +16,8 @@ export function OpeningPage() {
 
   const { data: games, isPending, isError } = usePlayerGames(nick);
 
-  if (isPending) return <p>Loading...</p>;
-  if (isError) return <p>Error...</p>;
+  if (isPending) return <PageLoader />;
+  if (isError) return <ErrorMessage />;
 
   const openingGames = games
     .filter((game) => getOpeningName(game.eco) === opening)

@@ -9,7 +9,9 @@ import { getColor } from "../utils/getResult";
 import { ColorButtons } from "../components/ColorButtons";
 import { OpeningHighlights } from "../components/OpeningHighlights";
 import { TimeButtons } from "../components/TimeButtons";
-import { Group, Input, Stack, TextInput } from "@mantine/core";
+import { Anchor, Group, Input, Stack, TextInput } from "@mantine/core";
+import { PageLoader } from "../components/PageLoader";
+import { ErrorMessage } from "../components/ErrorMessage";
 
 export function PlayerPage() {
   const { nick = "" } = useParams();
@@ -24,19 +26,19 @@ export function PlayerPage() {
   const { data: games, isPending, isError, error } = usePlayerGames(nick);
   const { data: stats } = usePlayerStats(nick);
 
-  if (isPending) return <p>Loading...</p>;
+  if (isPending) return <PageLoader />;
 
   if (isError) {
     const isUnknownPlayer =
       axios.isAxiosError(error) && error.response?.status === 404;
     return (
       <>
-        <p>
-          {isUnknownPlayer
-            ? "Unknown player"
-            : "Could not load games. Try again later."}
-        </p>
-        <Link to="/">Back</Link>
+        <ErrorMessage
+          message={isUnknownPlayer ? "Unknown player" : undefined}
+        />
+        <Anchor component={Link} to="/">
+          ← Back
+        </Anchor>
       </>
     );
   }
