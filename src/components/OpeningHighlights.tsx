@@ -1,6 +1,7 @@
 import { SimpleGrid } from "@mantine/core";
 import type { OpeningStats } from "../types/opening";
 import { HighlightCard } from "./HighlightCard";
+import { UNKNOWN_OPENING } from "../utils/getOpeningName";
 
 interface OpeningHighlightsProps {
   openings: OpeningStats[];
@@ -12,7 +13,7 @@ export function OpeningHighlights({ openings }: OpeningHighlightsProps) {
   const bestOpenings = openings
     .filter(
       (opening) =>
-        opening.games >= MIN_GAMES && opening.name !== "Unknown opening",
+        opening.games >= MIN_GAMES && opening.name !== UNKNOWN_OPENING,
     )
     .sort((a, b) => b.winrate - a.winrate);
 
